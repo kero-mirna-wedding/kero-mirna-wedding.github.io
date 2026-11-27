@@ -114,6 +114,69 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .couple::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(10,16,32,.55)}
 .scene2 .cue{color:var(--gold)}.scene2 .cue i{border-color:var(--gold)}
+/* ===== الجزء الأخير: موسيقى، صور، كارت الدعوة، كتابة الكلمات، دفتر التهنئة ===== */
+.fin{position:fixed;inset:0;z-index:70;pointer-events:none}
+.stage{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity 1.4s ease;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-glitter) 62%,var(--navy-deep) 100%);color:var(--gold)}
+.stage.on{opacity:1;pointer-events:auto}
+.stage.under{pointer-events:none}
+.snd{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:80;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(10,16,32,.55);
+  color:var(--gold);font-size:1.05rem;display:none;align-items:center;justify-content:center;padding:0}
+.snd.on{display:flex}
+/* صور بتعدّي ببطء */
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform;display:flex;flex-direction:column;align-items:center;gap:34px;padding:0 0 10px}
+.pc{width:min(68vw,290px);background:#f6ecd0;padding:9px 9px 9px;border-radius:3px;box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px rgba(167,127,51,.55);
+  transform:rotate(var(--r,0deg)) translateX(var(--x,0));flex:none}
+.pc img{display:block;width:100%;height:auto;background:#e8d3a0}
+/* كارت الدعوة المطبوع */
+.card{position:absolute;left:50%;top:50%;width:min(86vw,400px);transform:translate(-50%,-50%);padding:10px;border-radius:4px;
+  background:linear-gradient(135deg,#f0e0b8,#d6b065);box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.card .in{border:1.5px solid var(--old-gold-deep);padding:1.5rem 1rem 1.4rem;text-align:center;color:#2b3550;
+  background:radial-gradient(ellipse at 50% 20%,#fbf4de 0%,#f1e1b6 100%);outline:1px solid rgba(167,127,51,.45);outline-offset:-7px}
+.card .orn{color:var(--old-gold-deep);font-size:1.2rem;letter-spacing:.5em;line-height:1}
+.card .nm{font-size:clamp(1.55rem,7.4vw,2rem);line-height:1.55;color:#1d304e;margin:.15rem 0}
+.card .amp{font-family:"Pinyon Script",cursive;font-size:2rem;color:var(--old-gold-deep);line-height:1}
+.card .dt{margin-top:.7rem;font-size:1.15rem;color:#5a3d12;border-top:1px solid rgba(167,127,51,.55);border-bottom:1px solid rgba(167,127,51,.55);padding:.35rem 0;display:inline-block;min-width:60%}
+.card .para{min-height:7.2em;margin:1rem .2rem 0;font-size:1.12rem;line-height:2;color:#2b3550;text-align:center}
+.card .para:empty{min-height:0;margin:0}
+.card .in>*{opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s}
+.card .in>.v{opacity:1;transform:none}
+/* كومة صور 2 */
+.pile{position:absolute;inset:0}
+.pile .pc{position:absolute;left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) translateY(-120vh) rotate(var(--r0,-10deg));transition:transform 1.3s cubic-bezier(.2,.8,.25,1),opacity .6s}
+.pile .pc.in{opacity:1;transform:translate(-50%,-50%) translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg))}
+/* الدفتر */
+.end{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.end .col{max-width:430px;margin:0 auto;padding:max(3.2rem,8svh) 1.2rem 3rem;text-align:center}
+.end .line{font-size:1.28rem;line-height:2;min-height:7.4em}
+.end .form{opacity:0;transform:translateY(10px);transition:opacity 1s,transform 1s;pointer-events:none}
+.end .form.on{opacity:1;transform:none;pointer-events:auto}
+.end textarea,.end input.nm2{width:100%;display:block;font:inherit;font-size:1.1rem;color:#f6ecd0;background:rgba(246,236,208,.08);border:1.5px solid var(--old-gold);border-radius:12px;
+  padding:.8rem .9rem;direction:rtl;text-align:right;-webkit-user-select:text;user-select:text;outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.end textarea{min-height:7.5rem;resize:vertical;line-height:1.8}
+.end input.nm2{margin-top:.7rem;font-size:1rem}
+.end textarea:focus,.end input.nm2:focus{border-color:var(--harvest-gold);box-shadow:0 0 0 3px rgba(238,188,89,.25)}
+.end ::placeholder{color:rgba(228,190,115,.6)}
+.rec{margin-top:1rem;border:1.5px dashed var(--old-gold);border-radius:12px;padding:.8rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.btn{font:inherit;font-size:1.1rem;border-radius:999px;padding:.6rem 1.4rem;border:1.5px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;touch-action:manipulation}
+.btn:disabled{opacity:.4}
+.btn.rd{border-color:#e45b5b;color:#ffb3b3}
+.rec .tm{font-variant-numeric:tabular-nums;direction:ltr;font-size:1rem}
+.rec audio{width:100%;max-width:330px}
+.rec .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e03a3a;margin-inline-end:.4rem;animation:pulse 1s infinite}
+.sendrow{margin-top:1rem}
+.btn.send{background:linear-gradient(135deg,var(--harvest-gold),var(--old-gold));color:#2b1c05;border-color:transparent;font-weight:700}
+.status{min-height:1.8em;margin-top:.5rem;font-size:1rem}
+.rsvp{margin-top:1.6rem;display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.btn.grn{width:100%;max-width:320px;font-size:1.25rem;padding:.8rem 1rem;background:linear-gradient(180deg,#2fae5f,#1e8a47);color:#fff;border:0;box-shadow:0 6px 16px rgba(0,0,0,.4);font-weight:700}
+.btn.grn:active{transform:scale(.98)}
+.bye{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;padding:2rem;font-size:1.5rem;line-height:1.9}
+.bye .mono{font-family:"Pinyon Script",cursive;font-size:3rem;color:var(--gold)}
+.pc.vd{aspect-ratio:360/640;width:min(62vw,265px)}
+.pc.vd video{display:block;width:100%;height:100%;object-fit:cover;background:#e8d3a0}
+.fin::before{content:"";position:fixed;inset:0;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-glitter) 62%,var(--navy-deep) 100%)}
+.fin.on::before{opacity:1}
+.pc.vd video::-webkit-media-controls,.pc.vd video::-webkit-media-controls-enclosure{display:none!important}
 </style>
 </head>
 <body>
@@ -189,7 +252,39 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
   </div>
   <div class="cue" id="cue2" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div>
 </div>
-<div class="next" id="next">هنا تبدأ الدعوة<br>(مكان مؤقت: باقي الصفحات لسه ما اتبنتش)</div>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button class="snd" id="snd" type="button" aria-label="الصوت">🔊</button>
+<div class="fin" id="fin">
+  <div class="stage" id="stScroll"><div class="strip" id="strip"></div></div>
+  <div class="stage" id="stCard"><div class="card"><div class="in" id="cardIn">
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="nm">كيرلس شحاته ذكي أمين</div>
+    <div class="amp">&amp;</div>
+    <div class="nm">ميرنا بنيامين صبحي</div>
+    <div class="dt">الخميس ٤ فبراير ٢٠٢٧</div>
+    <div class="para" id="para"></div>
+  </div></div></div>
+  <div class="stage" id="stPile"><div class="pile" id="pile"></div></div>
+  <div class="stage end" id="stEnd"><div class="col">
+    <div class="line" id="line"></div>
+    <div class="form" id="form">
+      <textarea id="wtext" maxlength="1500" placeholder="اكتب لنا كلمة حلوة… (اختياري)" aria-label="رسالة مكتوبة"></textarea>
+      <input class="nm2" id="wname" maxlength="60" placeholder="اسمك (اختياري)" aria-label="اسمك">
+      <div class="rec" id="rec">
+        <button class="btn" id="recBtn" type="button">🎙️ سجّل رسالة صوتية (اختياري)</button>
+        <div class="tm" id="recTm" hidden></div>
+        <audio id="recAud" controls hidden></audio>
+        <button class="btn" id="recDel" type="button" hidden>امسح التسجيل</button>
+      </div>
+      <div class="sendrow"><button class="btn send" id="sendBtn" type="button" disabled>ابعت لكيرو وميرنا 💌</button><div class="status" id="status" aria-live="polite"></div></div>
+      <div class="rsvp">
+        <button class="btn grn" id="yes1" type="button">أكيد هاجي🥰</button>
+        <button class="btn grn" id="yes2" type="button">أكيد هاجي برضو😂</button>
+      </div>
+    </div>
+  </div></div>
+  <div class="stage bye" id="stBye"><div class="mono">Kero &amp; Mero</div><div>نشوفكم يوم ٤ فبراير 🤍<br>مستنيينكم</div></div>
+</div>
 <script>
 (function(){
 /* ===== الختم: ٤ قطع، كل ضغطة بتكسر قطعة ===== */
@@ -273,6 +368,7 @@ var intro=document.getElementById("intro"), vid=document.getElementById("vid"), 
 var ended=false, lastT=0, unlocked=false;
 function unlockVideo(){ // الضغطة نفسها تفتح تشغيل الفيديو على الموبايل
   if(unlocked)return; unlocked=true;
+  try{var m=document.getElementById("bgm");m.muted=true;var mp=m.play();if(mp&&mp.then)mp.then(function(){m.pause();m.currentTime=0;m.muted=false}).catch(function(){m.muted=false})}catch(e){}
   [vid,document.getElementById("vid2")].forEach(function(v){try{v.muted=false; var p=v.play(); if(p&&p.then)p.then(function(){v.pause();v.currentTime=0}).catch(function(){})}catch(e){}})
 }
 function startVideo(){
@@ -328,7 +424,7 @@ function intro1Exit(){
   scene2.classList.add("on"); intro.classList.remove("s2"); void intro.offsetWidth; intro.classList.add("up");
   setTimeout(function(){ intro.style.display="none"; startVideo2() },900);
 }
-function startVideo2(){ tlDone=0; [].forEach.call(document.querySelectorAll(".ph,.couple"),function(e){e.classList.remove("on")}); scene2Open=true; vid2.currentTime=0; lastT2=0; var p=vid2.play(); if(p&&p.catch)p.catch(function(){ var b=document.createElement("button");b.className="playbtn on";b.textContent="اضغط للتشغيل ▶";b.onclick=function(){b.remove();vid2.play()};document.querySelector(".vbox").appendChild(b)}) }
+function startVideo2(){ setTimeout(function(){try{preloadFin()}catch(e){}},6000); tlDone=0; [].forEach.call(document.querySelectorAll(".ph,.couple"),function(e){e.classList.remove("on")}); scene2Open=true; vid2.currentTime=0; lastT2=0; var p=vid2.play(); if(p&&p.catch)p.catch(function(){ var b=document.createElement("button");b.className="playbtn on";b.textContent="اضغط للتشغيل ▶";b.onclick=function(){b.remove();vid2.play()};document.querySelector(".vbox").appendChild(b)}) }
 function tl(){
   var t=vid2.currentTime;
   while(tlDone<TIMELINE.length && TIMELINE[tlDone].t<=t){ var e=TIMELINE[tlDone++]; var el=document.getElementById(e.on||e.off); if(el)el.classList[e.on?"add":"remove"]("on") }
@@ -342,8 +438,114 @@ vid2.addEventListener("timeupdate",function(){ if(!ended2)lastT2=Math.max(lastT2
 vid2.addEventListener("seeking",function(){ if(!ended2&&vid2.currentTime>lastT2+0.4)vid2.currentTime=lastT2 });
 vid2.addEventListener("pause",function(){ if(scene2Open&&!ended2&&document.visibilityState==="visible"&&vid2.currentTime<vid2.duration-0.05) setTimeout(function(){ if(!ended2&&vid2.paused)vid2.play().catch(function(){})},150)});
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&scene2Open&&!ended2)vid2.play().catch(function(){}) });
-vid2.addEventListener("ended",function(){ ended2=true; wait2.classList.remove("on"); cue2.classList.add("on"); armScroll(function(){ nextp.classList.add("on") }) });
+vid2.addEventListener("ended",function(){ ended2=true; wait2.classList.remove("on"); startFinale() });
 ["contextmenu","dblclick"].forEach(function(n){scene2.addEventListener(n,function(e){e.preventDefault()});intro.addEventListener(n,function(e){e.preventDefault()})});
+/* ===== الجزء الأخير ===== */
+var CFG={/* قوائم مرتبة: لإضافة صورة أو تغيير الترتيب عدّل السطر ده بس. p = صورة (photo-xxx.jpg)، v = فيديو صامت (xxx.mp4 + xxx-poster.jpg) */
+  SET1:[["v","video-s1"],["p","photo-s1-1"],["p","photo-s1-2"],["p","photo-s1-3"],["p","photo-s1-4"],["p","photo-s1-5"]],
+  SET2:[["p","photo-s2-1"],["p","photo-s2-2"],["p","photo-s2-3"],["p","photo-s2-4"],["p","photo-s2-5"],["p","photo-s2-6"],["p","photo-s2-7"]],
+  SPEED:72,WORD_MS:330,CHAR_MS:48,
+  PARA:"حابين ندعوكم بكل حب لفرحتنا يوم ٤ فبراير في كنيسة العدرا الساعة ٨ وقاعة قصر عابدين الساعة ٨ ونص. فرحتنا مش هتكمل بدونكم. مستنيينكم",
+  LINE:"مستنيين نسمع صوتك وتشاركنا فرحتنا هنا، سواء بtext أو voice، ومتقلقش اللي هتقوله مش هيشوفه غير كيرو وميرنا بس 😉",
+  API:/github\.io$/.test(location.hostname)?"https://kero-mirna-wedding.pages.dev":""};
+var $=function(i){return document.getElementById(i)};
+var bgm=$("bgm"), snd=$("snd"), muted=false, fadeT=null;
+function fade(to,ms,done){ clearInterval(fadeT); var from=bgm.volume, t0=Date.now();
+  fadeT=setInterval(function(){ var k=Math.min(1,(Date.now()-t0)/ms); try{bgm.volume=from+(to-from)*k}catch(e){} if(k>=1){clearInterval(fadeT); if(done)done()} },60) }
+function startMusic(){ try{bgm.muted=false; bgm.volume=0; bgm.currentTime=0}catch(e){}
+  var p=bgm.play(); if(p&&p.catch)p.catch(function(){}); fade(0.85,2500); snd.classList.add("on") }
+$("fin").addEventListener("pointerdown",function(){ if(bgm.paused&&!muted&&finStarted&&!closed)bgm.play().catch(function(){}) },true);
+snd.addEventListener("click",function(){ muted=!muted; if(muted){bgm.pause();snd.textContent="🔇"}else{bgm.play().catch(function(){});snd.textContent="🔊"} });
+function show(id){ $(id).classList.add("on") }
+function hide(id){ $(id).classList.remove("on") }
+function slot(img,base){ img.onerror=function(){img.onerror=null;img.src=base+".svg"}; img.src=base+".jpg"; img.alt="" ; img.decoding="async" }
+function mkPc(base,extra){ var d=document.createElement("div"); d.className="pc"; var im=document.createElement("img"); slot(im,base); d.appendChild(im); return d }
+var finStarted=false, closed=false;
+function mkVid(base){ var d=document.createElement("div"); d.className="pc vd"; 
+  var v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.setAttribute("playsinline",""); v.setAttribute("muted",""); v.preload="metadata"; v.disableRemotePlayback=true; v.setAttribute("disableRemotePlayback",""); v.controls=false; v.poster=base+"-poster.jpg"; v.src=base+".mp4"; d.appendChild(v);
+  if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=v.play(); if(p&&p.catch)p.catch(function(){}) } else v.pause() }) },{threshold:.35}).observe(d) } else { v.play().catch(function(){}) }
+  return d }
+/* 1) صور المجموعة الأولى بتعدّي ببطء */
+function runSet1(next){
+  var strip=$("strip"); strip.innerHTML="";
+  CFG.SET1.forEach(function(it,j){ var i=j+1, c=it[0]==="v"?mkVid(it[1]):mkPc(it[1]); c.style.setProperty("--r",(i%2?-2.6:2.4)+"deg"); c.style.setProperty("--x",(i%2?"-6vw":"6vw")); strip.appendChild(c) });
+  show("stScroll");
+  var vh=window.innerHeight, h=strip.offsetHeight, last=strip.lastElementChild, y=vh*0.9, t0=null;
+  var endY=vh/2-(last.offsetTop+last.offsetHeight/2);
+  function step(ts){ if(t0===null)t0=ts; var dt=Math.min(.1,(ts-t0)/1000); t0=ts; y-=CFG.SPEED*dt; strip.style.transform="translate3d(0,"+y+"px,0)";
+    if(y>endY){ requestAnimationFrame(step) } else setTimeout(next,2200) }
+  requestAnimationFrame(step);
+}
+/* 2) كارت الدعوة ثم الفقرة بتتكتب كلمة كلمة */
+function runCard(next){
+  show("stCard"); hide("stScroll");
+  var kids=[].slice.call($("cardIn").children), i=0;
+  (function reveal(){ if(i<kids.length-1){ kids[i++].classList.add("v"); setTimeout(reveal,900) } else setTimeout(typePara,3200) })();
+  function typePara(){ var p=$("para"); p.classList.add("v"); var w=CFG.PARA.split(" "), k=0;
+    (function nx(){ if(k<w.length){ p.textContent+=(k?" ":"")+w[k++]; setTimeout(nx,CFG.WORD_MS+(/[.،]$/.test(w[k-1])?260:0)) } else setTimeout(next,2600) })() }
+}
+/* 3) كومة صور المجموعة الثانية */
+function runSet2(next){
+  var pile=$("pile"); pile.innerHTML=""; var pcs=[];
+  var offs=[[-8,-4,-4],[9,5,3],[-5,8,-2],[7,-6,4],[-9,2,3],[4,-2,-3]];
+  CFG.SET2.forEach(function(it,j){ var i=j+1, c=mkPc(it[1]), o=offs[j%offs.length]; c.style.setProperty("--x",o[0]+"vw"); c.style.setProperty("--y",o[1]+"vh"); c.style.setProperty("--r",o[2]+"deg"); c.style.setProperty("--r0",(o[2]*-3)+"deg"); pile.appendChild(c); pcs.push(c) });
+  show("stPile"); hide("stCard");
+  var k=0; (function drop(){ if(k<pcs.length){ pcs[k++].classList.add("in"); setTimeout(drop,2800) } else setTimeout(next,3400) })();
+}
+/* 4) السطر الأخير بيتكتب + دفتر التهنئة */
+function runEnd(){
+  show("stEnd"); hide("stPile"); var chars=Array.from(CFG.LINE), k=0, L=$("line");
+  setTimeout(function(){ (function nx(){ if(k<chars.length){ L.textContent+=chars[k++]; setTimeout(nx,CFG.CHAR_MS) } else { $("form").classList.add("on") } })() },1400);
+}
+function startFinale(){ if(finStarted)return; finStarted=true; $("fin").classList.add("on"); startMusic();
+  $("scene2").style.transition="opacity 1.4s"; $("scene2").style.opacity=0;
+  runSet1(function(){ runCard(function(){ runSet2(runEnd) }) });
+}
+/* ===== التسجيل الصوتي والإرسال ===== */
+var rec=null, chunks=[], blob=null, mime="", recT=null, recStart=0, stream=null, sent=false, sending=false;
+var wtext=$("wtext"), wname=$("wname"), recBtn=$("recBtn"), recTm=$("recTm"), recAud=$("recAud"), recDel=$("recDel"), sendBtn=$("sendBtn"), statusEl=$("status");
+function pickMime(){ if(!window.MediaRecorder)return null; var c=["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"]; for(var i=0;i<c.length;i++){ try{ if(MediaRecorder.isTypeSupported(c[i]))return c[i] }catch(e){} } return "" }
+if(pickMime()===null||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ recBtn.disabled=true; recBtn.textContent="التسجيل الصوتي مش شغال على المتصفح ده، اكتب لنا هنا فوق" }
+function refresh(){ sendBtn.disabled=sending||!(wtext.value.trim()||blob); if(sent&&(wtext.value.trim()||blob))sent=false }
+wtext.addEventListener("input",refresh); wname.addEventListener("input",refresh);
+function fmt(s){ s=Math.floor(s); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2) }
+function stopRec(){ if(rec&&rec.state!=="inactive")rec.stop() }
+recBtn.addEventListener("click",function(){
+  if(rec&&rec.state==="recording"){ stopRec(); return }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    stream=s; chunks=[]; blob=null; recAud.hidden=true; recDel.hidden=true; mime=pickMime();
+    try{ rec=new MediaRecorder(s,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}) }catch(e){ rec=new MediaRecorder(s) }
+    rec.ondataavailable=function(e){ if(e.data&&e.data.size)chunks.push(e.data) };
+    rec.onstop=function(){ clearInterval(recT); stream.getTracks().forEach(function(t){t.stop()});
+      blob=new Blob(chunks,{type:rec.mimeType||mime||"audio/webm"}); recTm.hidden=true; recBtn.textContent="🎙️ سجّل من جديد";recBtn.classList.remove("rd");
+      if(blob.size>1800000){ blob=null; statusEl.textContent="التسجيل طويل شوية، سجّل أقصر من كده"; } else { recAud.src=URL.createObjectURL(blob); recAud.hidden=false; recDel.hidden=false }
+      if(!muted&&!closed&&finStarted)bgm.play().catch(function(){}); refresh() };
+    rec.start(); bgm.pause(); recStart=Date.now(); recTm.hidden=false; recTm.textContent="0:00"; recBtn.textContent="⏹ وقّف التسجيل"; recBtn.classList.add("rd"); statusEl.textContent="";
+    recT=setInterval(function(){ var d=(Date.now()-recStart)/1000; recTm.textContent=fmt(d); if(d>=100)stopRec() },250);
+  }).catch(function(){ statusEl.textContent="مفيش إذن للميكروفون. اسمح له أو اكتب لنا بدل التسجيل." });
+});
+recDel.addEventListener("click",function(){ blob=null; chunks=[]; recAud.hidden=true; recDel.hidden=true; recBtn.textContent="🎙️ سجّل رسالة صوتية (اختياري)"; refresh() });
+function postWish(){
+  var fd=new FormData(); fd.append("name",wname.value.trim()); fd.append("text",wtext.value.trim());
+  if(blob){ fd.append("audio",blob,"voice."+(/mp4/.test(blob.type)?"m4a":/ogg/.test(blob.type)?"ogg":"webm")) }
+  return fetch(CFG.API+"/api/wish",{method:"POST",body:fd}).then(function(r){ if(!r.ok)throw new Error("x"+r.status); return r.json() })
+}
+function doSend(){ if(!(wtext.value.trim()||blob))return Promise.resolve(true); sending=true; refresh(); statusEl.textContent="بنبعت…";
+  return postWish().then(function(){ sent=true; sending=false; blob=null; wtext.value=""; recAud.hidden=true; recDel.hidden=true; recBtn.textContent="🎙️ سجّل رسالة صوتية (اختياري)"; statusEl.textContent="وصلت كيرو وميرنا ❤️"; refresh(); return true })
+   .catch(function(){ sending=false; refresh(); statusEl.textContent="حصلت مشكلة في الإرسال. جرّب تاني."; return false }) }
+sendBtn.addEventListener("click",function(){ doSend() });
+var failedOnce=false;
+function rsvp(kind){ if(closed)return; var b1=$("yes1"),b2=$("yes2"); b1.disabled=b2.disabled=true;
+  doSend().then(function(ok){ if(!ok&&!failedOnce){ failedOnce=true; b1.disabled=b2.disabled=false; statusEl.textContent="الرسالة لسه ما اتبعتتش. دوس تاني لو عايز تقفل من غير ما تتبعت."; return }
+    try{ fetch(CFG.API+"/api/rsvp",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({choice:kind}),keepalive:true}).catch(function(){}) }catch(e){}
+    closeInvite() }) }
+$("yes1").addEventListener("click",function(){rsvp("yes")}); $("yes2").addEventListener("click",function(){rsvp("yes-lol")});
+function closeInvite(){ closed=true; stopRec(); show("stBye"); hide("stEnd"); snd.classList.remove("on"); fade(0,4500,function(){ bgm.pause() }) }
+
+function preloadFin(){ if(window.__pl)return; window.__pl=1; var list=[]; CFG.SET1.concat(CFG.SET2).forEach(function(it){ list.push(it[0]==="v"?it[1]+"-poster.jpg":it[1]+".jpg") });
+  list.forEach(function(u,i){ setTimeout(function(){ var im=new Image(); im.src=u },i*250) });
+  CFG.SET1.forEach(function(it){ if(it[0]==="v")setTimeout(function(){ fetch(it[1]+".mp4").catch(function(){}) },1500) }) }
+
 })();
 </script>
 </body>
