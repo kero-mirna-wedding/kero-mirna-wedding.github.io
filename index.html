@@ -41,6 +41,8 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
   filter:drop-shadow(0 22px 28px rgba(0,0,0,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .env svg.base,.env .flapwrap{position:absolute;inset:0;width:100%;height:100%;display:block}
 .flapwrap{transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,0,.2,1),filter 1s;z-index:2}
+.flapwrap .vip{transition:opacity .25s}
+.env.open .flapwrap .vip,.env.cracked .flapwrap .vip{opacity:0}
 .flapwrap svg{width:100%;height:100%;display:block;backface-visibility:visible}
 .env.open .flapwrap{transform:rotateX(172deg);filter:brightness(.82);z-index:0}
 .sealbox{position:absolute;left:50%;top:60%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;direction:ltr;
@@ -128,10 +130,10 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 
 .scene2 .cue{color:var(--gold)}.scene2 .cue i{border-color:var(--gold)}
 .scene2 .abox{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;overflow:hidden;pointer-events:none}
-.scene2 .stack{position:relative;width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:6svh}
-.scene2 .stack .couple{position:relative;left:auto;top:auto;transform:none;width:min(100%,calc((100svh - 260px) * .852));aspect-ratio:560/657;padding:7px;background:#f6ecd0;border:2px solid var(--harvest-gold);border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 5px rgba(238,188,89,.14);opacity:0;transition:opacity 1.1s ease}
+.scene2 .stack{--kw:min(166px,19.7svh,44vw);position:relative;width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:5svh}
+.scene2 .stack .couple{position:relative;left:auto;top:auto;transform:none;width:min(100%,calc((100svh - 118px - (var(--kw) * 2.667 + 8px)) * .852));aspect-ratio:560/657;padding:7px;background:#f6ecd0;border:2px solid var(--harvest-gold);border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 5px rgba(238,188,89,.14);opacity:0;transition:opacity 1.1s ease}
 .scene2 .stack .couple.on{opacity:1}
-.scene2 .kidrow{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scene2 .kidrow{width:calc(var(--kw) * 2 + 8px);display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .scene2 .kp{aspect-ratio:3/4;padding:3px;background:#f6ecd0;border:2px solid var(--old-gold);border-radius:3px;overflow:hidden;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .9s ease,transform .9s ease;box-shadow:0 6px 14px rgba(0,0,0,.5)}
 .scene2 .kp:nth-child(2n){border-color:var(--harvest-gold)}
 .scene2 .kp.on{opacity:1;transform:none}
@@ -264,6 +266,7 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
       <path d="M0 6Q0 0 6 0H354Q360 0 360 6L186 150Q180 156 174 150Z" fill="url(#fl)" stroke="#a77f33" stroke-width="1" filter="url(#fs)"/>
       <path d="M12 8H348L181 140Z" fill="none" stroke="#a77f33" stroke-width=".7" stroke-dasharray="3 3" opacity=".8"/>
       <path d="M26 10H334L181 128Z" fill="none" stroke="#a77f33" stroke-width=".5" opacity=".6"/>
+      <g class="vip" font-family="Pinyon Script,cursive" font-size="27" text-anchor="middle" direction="ltr"><text x="180.6" y="73.6" fill="#fff6dc" opacity=".8">VIP Invitation</text><text x="180" y="73" fill="#7a5314" stroke="#7a5314" stroke-width=".45">VIP Invitation</text></g>
       <g fill="#a77f33" opacity=".85"><circle cx="60" cy="18" r="1.8"/><circle cx="300" cy="18" r="1.8"/><circle cx="105" cy="50" r="1.4"/><circle cx="255" cy="50" r="1.4"/><circle cx="180" cy="18" r="2.2"/></g>
     </svg>
   </div>
