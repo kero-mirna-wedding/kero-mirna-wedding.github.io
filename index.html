@@ -85,6 +85,35 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 .next{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;text-align:center;padding:2rem;font-size:1.3rem;line-height:1.9;
   background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-glitter) 62%,var(--navy-deep) 100%);color:var(--gold)}
 .next.on{display:flex}
+
+.cue{position:absolute;bottom:5svh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--old-gold-deep);font-size:1.1rem;
+  opacity:0;pointer-events:none;transition:opacity .8s}
+.cue.on{opacity:1;pointer-events:auto}
+.cue i{width:16px;height:16px;border-right:2.5px solid var(--old-gold-deep);border-bottom:2.5px solid var(--old-gold-deep);transform:rotate(45deg);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(8px) rotate(45deg)}}
+.intro.up{transform:translateY(-100%);transition:transform 1s cubic-bezier(.6,0,.2,1);border-radius:0}
+.scene2{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-glitter) 62%,var(--navy-deep) 100%);touch-action:none;overflow:hidden}
+.scene2.on{display:flex}
+.pframe{position:relative;width:min(94vw,440px);display:grid;grid-template-columns:1fr 62% 1fr;gap:0;align-items:center;padding:12px 8px;
+  border:2px solid var(--gold);border-radius:10px;background:linear-gradient(160deg,rgba(238,188,89,.14),rgba(214,176,101,.06));
+  box-shadow:0 0 0 5px rgba(238,188,89,.12),0 18px 40px rgba(0,0,0,.55)}
+.vbox{position:relative;aspect-ratio:368/432;width:100%;max-width:368px;border-radius:4px;overflow:hidden;border:2px solid var(--old-gold);background:#0a1020}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.col{display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:14px;height:100%;padding:0 4px}
+.ph{width:100%;aspect-ratio:3/4;border:2px solid var(--gold);border-radius:3px;background:#f6ecd0;overflow:hidden;opacity:0;transform:scale(.7) rotate(0deg);
+  transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.3,1);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.on{opacity:1}
+.ph.l1.on{transform:scale(1) rotate(-4deg)}.ph.l2.on{transform:scale(1) rotate(3deg)}
+.ph.r1.on{transform:scale(1) rotate(4deg)}.ph.r2.on{transform:scale(1) rotate(-3deg)}
+.couple{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.couple.on{opacity:1}
+.couple img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 9s ease-out both paused}
+.couple.on img{animation-play-state:running}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.couple::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(10,16,32,.55)}
+.scene2 .cue{color:var(--gold)}.scene2 .cue i{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -140,7 +169,25 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
     <button class="playbtn" id="playbtn" type="button">اضغط للتشغيل ▶</button>
   </div>
   <div class="pbar"><b id="pb"></b></div>
-  <button class="go" id="go" type="button">تفضّل بالدخول ♥</button>
+  <div class="cue" id="cue" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div>
+</div>
+<div class="scene2" id="scene2">
+  <div class="pframe">
+    <div class="col" id="colL">
+      <div class="ph l1" id="ph-her1"><img data-slot="photo-her1" alt=""></div>
+      <div class="ph l2" id="ph-her2"><img data-slot="photo-her2" alt=""></div>
+    </div>
+    <div class="vbox">
+      <video id="vid2" src="intro2.mp4" poster="intro2-poster.jpg" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+      <div class="couple" id="couple"><img data-slot="photo-couple" alt=""></div>
+      <div class="wait" id="wait2" style="inset:0"><i></i></div>
+    </div>
+    <div class="col" id="colR">
+      <div class="ph r1" id="ph-him1"><img data-slot="photo-him1" alt=""></div>
+      <div class="ph r2" id="ph-him2"><img data-slot="photo-him2" alt=""></div>
+    </div>
+  </div>
+  <div class="cue" id="cue2" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div>
 </div>
 <div class="next" id="next">هنا تبدأ الدعوة<br>(مكان مؤقت: باقي الصفحات لسه ما اتبنتش)</div>
 <script>
@@ -226,7 +273,7 @@ var intro=document.getElementById("intro"), vid=document.getElementById("vid"), 
 var ended=false, lastT=0, unlocked=false;
 function unlockVideo(){ // الضغطة نفسها تفتح تشغيل الفيديو على الموبايل
   if(unlocked)return; unlocked=true;
-  try{vid.muted=false; var p=vid.play(); if(p&&p.then)p.then(function(){vid.pause();vid.currentTime=0}).catch(function(){})}catch(e){}
+  [vid,document.getElementById("vid2")].forEach(function(v){try{v.muted=false; var p=v.play(); if(p&&p.then)p.then(function(){v.pause();v.currentTime=0}).catch(function(){})}catch(e){}})
 }
 function startVideo(){
   vid.currentTime=0; lastT=0;
@@ -247,9 +294,56 @@ vid.addEventListener("seeking",function(){ if(!ended&&vid.currentTime>lastT+0.4)
 vid.addEventListener("pause",function(){ if(!ended&&intro.classList.contains("s2")&&document.visibilityState==="visible"&&vid.currentTime<vid.duration-0.05) setTimeout(function(){ if(!ended&&vid.paused)startFrom()},150)});
 function startFrom(){var t=vid.currentTime; var p=vid.play(); if(p&&p.catch)p.catch(function(){playbtn.classList.add("on")})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&!ended&&intro.classList.contains("s2"))startFrom()});
-vid.addEventListener("ended",function(){ ended=true; pb.style.width="100%"; wait.classList.remove("on"); go.classList.add("on")});
-go.addEventListener("click",function(){ nextp.classList.add("on") });
-["contextmenu","dblclick"].forEach(function(n){intro.addEventListener(n,function(e){e.preventDefault()})});
+vid.addEventListener("ended",function(){ ended=true; pb.style.width="100%"; wait.classList.remove("on"); document.getElementById("cue").classList.add("on"); armScroll(intro1Exit)});
+
+/* ===== قطعة التمرير: اللمسة/العجلة لفوق تفتح الفيديو التاني بالقوة ===== */
+var scene2=document.getElementById("scene2"), vid2=document.getElementById("vid2"), wait2=document.getElementById("wait2"), cue2=document.getElementById("cue2");
+/* مواقيت ظهور الصور (بالثواني من بداية الفيديو التاني). غيّر الأرقام هنا بس. */
+var TIMELINE=[
+ {t:0.4, on:"couple"},                              // بيبدأ بصورتهم الكبار مع بعض في النص
+ {t:4.2, off:"couple"},
+ {t:4.4, on:"ph-her1"},{t:5.6, on:"ph-her2"},       // صور طفولتها على الحافة الشمال
+ {t:7.0, on:"ph-him1"},{t:8.2, on:"ph-him2"},       // صور طفولته على الحافة اليمين
+ {t:9.6, on:"couple"},                              // نص الفيديو: صورتهم الكبار ترجع في النص
+ {t:13.6, off:"couple"}
+];
+/* الصور: حط ملف jpg بنفس الاسم (photo-her1.jpg ...) وهيحل محل الصورة المؤقتة تلقائياً */
+[].forEach.call(document.querySelectorAll("img[data-slot]"),function(im){
+  var s=im.getAttribute("data-slot"); im.onerror=function(){im.onerror=null;im.src=s+".svg"}; im.src=s+".jpg";
+});
+var tlDone=0, scene2Open=false, ended2=false, lastT2=0;
+function armScroll(fn){
+  var sy=null, done=false;
+  function fire(){ if(done)return; done=true; cleanup(); fn() }
+  function w(e){ if(e.deltaY>8)fire() }
+  function ts(e){ sy=e.touches[0].clientY }
+  function tm(e){ if(sy!==null&&sy-e.touches[0].clientY>22)fire() }
+  function kd(e){ if(e.key==="ArrowDown"||e.key==="PageDown"||e.key===" ")fire() }
+  function cleanup(){ window.removeEventListener("wheel",w); window.removeEventListener("touchstart",ts); window.removeEventListener("touchmove",tm); window.removeEventListener("keydown",kd) }
+  window.addEventListener("wheel",w,{passive:true}); window.addEventListener("touchstart",ts,{passive:true});
+  window.addEventListener("touchmove",tm,{passive:true}); window.addEventListener("keydown",kd);
+  var c=(fn===intro1Exit?document.getElementById("cue"):cue2); c.onclick=fire;
+}
+function intro1Exit(){
+  scene2.classList.add("on"); intro.classList.remove("s2"); void intro.offsetWidth; intro.classList.add("up");
+  setTimeout(function(){ intro.style.display="none"; startVideo2() },900);
+}
+function startVideo2(){ tlDone=0; [].forEach.call(document.querySelectorAll(".ph,.couple"),function(e){e.classList.remove("on")}); scene2Open=true; vid2.currentTime=0; lastT2=0; var p=vid2.play(); if(p&&p.catch)p.catch(function(){ var b=document.createElement("button");b.className="playbtn on";b.textContent="اضغط للتشغيل ▶";b.onclick=function(){b.remove();vid2.play()};document.querySelector(".vbox").appendChild(b)}) }
+function tl(){
+  var t=vid2.currentTime;
+  while(tlDone<TIMELINE.length && TIMELINE[tlDone].t<=t){ var e=TIMELINE[tlDone++]; var el=document.getElementById(e.on||e.off); if(el)el.classList[e.on?"add":"remove"]("on") }
+  if(!ended2)requestAnimationFrame(tl);
+}
+vid2.addEventListener("play",function(){ if(!vid2._tl){vid2._tl=1;requestAnimationFrame(tl)} });
+vid2.addEventListener("playing",function(){wait2.classList.remove("on")});
+vid2.addEventListener("waiting",function(){if(!ended2)wait2.classList.add("on")});
+vid2.addEventListener("canplay",function(){wait2.classList.remove("on")});
+vid2.addEventListener("timeupdate",function(){ if(!ended2)lastT2=Math.max(lastT2,vid2.currentTime) });
+vid2.addEventListener("seeking",function(){ if(!ended2&&vid2.currentTime>lastT2+0.4)vid2.currentTime=lastT2 });
+vid2.addEventListener("pause",function(){ if(scene2Open&&!ended2&&document.visibilityState==="visible"&&vid2.currentTime<vid2.duration-0.05) setTimeout(function(){ if(!ended2&&vid2.paused)vid2.play().catch(function(){})},150)});
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&scene2Open&&!ended2)vid2.play().catch(function(){}) });
+vid2.addEventListener("ended",function(){ ended2=true; wait2.classList.remove("on"); cue2.classList.add("on"); armScroll(function(){ nextp.classList.add("on") }) });
+["contextmenu","dblclick"].forEach(function(n){scene2.addEventListener(n,function(e){e.preventDefault()});intro.addEventListener(n,function(e){e.preventDefault()})});
 })();
 </script>
 </body>
