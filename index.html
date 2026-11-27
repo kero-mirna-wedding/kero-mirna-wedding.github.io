@@ -228,8 +228,8 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 
 .stage>.cue{position:absolute;z-index:6}
 .hrt{display:inline-block;vertical-align:-3px;margin-inline-start:.3em}
-.card .lnks{display:flex;gap:.6rem;justify-content:center;margin:-.3rem 0 .7rem}
-.card .lnks a{font:inherit;font-size:.95rem;line-height:1.4;color:#7a5518;text-decoration:none;padding:.22rem .8rem;border:1px solid var(--old-gold-deep);border-radius:999px;background:linear-gradient(180deg,rgba(246,236,208,.9),rgba(238,188,89,.28));box-shadow:0 1px 0 rgba(255,255,255,.6) inset;touch-action:manipulation}
+.card .lnks{position:absolute;left:0;right:0;bottom:100%;margin-bottom:14px;display:flex;justify-content:space-around;gap:.6rem}
+.card .lnks a{font:inherit;font-size:.95rem;line-height:1.4;color:#7a5518;text-decoration:none;padding:.38rem .95rem;border:1px solid var(--old-gold-deep);border-radius:999px;background:linear-gradient(180deg,rgba(246,236,208,.9),rgba(238,188,89,.28));box-shadow:0 1px 0 rgba(255,255,255,.6) inset;touch-action:manipulation}
 .card .lnks a:active{transform:scale(.97)}
 </style>
 </head>
@@ -306,8 +306,7 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 <button class="snd" id="snd" type="button" aria-label="الصوت">🔊</button>
 <div class="fin" id="fin">
   <div class="stage" id="stScroll"><div class="strip" id="strip"></div><div class="cue" id="cue3" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div></div>
-  <div class="stage" id="stCard"><div class="card"><div class="in" id="cardIn">
-    <div class="lnks"><a href="https://maps.app.goo.gl/x7ev6Y1R4uwqSBRC6?g_st=aw" target="_blank" rel="noopener noreferrer">موقع الكنيسة</a><a href="https://www.facebook.com/share/p/1CHvAWmQLb/" target="_blank" rel="noopener noreferrer">صفحة القاعة</a></div>
+  <div class="stage" id="stCard"><div class="card"><div class="lnks"><a href="https://maps.app.goo.gl/x7ev6Y1R4uwqSBRC6?g_st=aw" target="_blank" rel="noopener noreferrer">موقع الكنيسة</a><a href="https://www.facebook.com/share/p/1CHvAWmQLb/" target="_blank" rel="noopener noreferrer">صفحة القاعة</a></div><div class="in" id="cardIn">
     <div class="orn">✦ ✦ ✦</div>
     <div class="nm lat">Kerolous Shehata Zaki</div>
     <div class="amp">&amp;</div>
