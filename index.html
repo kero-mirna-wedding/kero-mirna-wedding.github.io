@@ -127,6 +127,15 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 
 .scene2 .cue{color:var(--gold)}.scene2 .cue i{border-color:var(--gold)}
+.scene2 .abox{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;overflow:hidden;pointer-events:none}
+.scene2 .stack{position:relative;width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:6svh}
+.scene2 .stack .couple{position:relative;left:auto;top:auto;transform:none;width:min(100%,calc((100svh - 260px) * .852));aspect-ratio:560/657;padding:7px;background:#f6ecd0;border:2px solid var(--harvest-gold);border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 5px rgba(238,188,89,.14);opacity:0;transition:opacity 1.1s ease}
+.scene2 .stack .couple.on{opacity:1}
+.scene2 .kidrow{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scene2 .kp{aspect-ratio:3/4;padding:3px;background:#f6ecd0;border:2px solid var(--old-gold);border-radius:3px;overflow:hidden;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .9s ease,transform .9s ease;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.scene2 .kp:nth-child(2n){border-color:var(--harvest-gold)}
+.scene2 .kp.on{opacity:1;transform:none}
+.scene2 .kp img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 /* ===== الجزء الأخير: موسيقى، صور، كارت الدعوة، كتابة الكلمات، دفتر التهنئة ===== */
 .fin{position:fixed;inset:0;z-index:70;pointer-events:none}
 .stage{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity 1.4s ease;overflow:hidden;
@@ -213,6 +222,7 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 .scene2>.stars{position:absolute}
 @media(prefers-reduced-motion:reduce){.st{animation:none;opacity:.4}}
 .stage.on{background:radial-gradient(ellipse at 50% 0%,rgba(238,188,89,.16) 0%,transparent 45%),radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-glitter) 62%,var(--navy-deep) 100%)}
+#yes2.grn{background:linear-gradient(180deg,#d12a35,#a3121f)}
 </style>
 </head>
 <body>
@@ -271,21 +281,15 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
   <div class="cue" id="cue" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div>
 </div>
 <div class="scene2" id="scene2">
-  <div class="pframe">
-    <div class="kids" id="kids"><div class="kp"><img data-slot="photo-her1" alt=""></div><div class="kp"><img data-slot="photo-her2" alt=""></div><div class="kp"><img data-slot="photo-him1" alt=""></div><div class="kp"><img data-slot="photo-him2" alt=""></div></div>
-    <div class="col" id="colL">
-      <div class="ph l1" id="ph-her1"><img data-slot="photo-her1" alt=""></div>
-      <div class="ph l2" id="ph-her2"><img data-slot="photo-her2" alt=""></div>
+  <div class="stack">
+    <div class="couple" id="couple"><img data-slot="photo-couple" alt=""></div>
+    <div class="kidrow" id="kidrow">
+      <div class="kp" id="kp1"><img data-slot="photo-her1" alt=""></div><div class="kp" id="kp2"><img data-slot="photo-her2" alt=""></div><div class="kp" id="kp3"><img data-slot="photo-him1" alt=""></div><div class="kp" id="kp4"><img data-slot="photo-him2" alt=""></div>
     </div>
-    <div class="vbox">
-      <video id="vid2" src="intro2.mp4" poster="intro2-poster.jpg" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
-      <div class="couple" id="couple"><img data-slot="photo-couple" alt=""></div>
-      <div class="wait" id="wait2" style="inset:0"><i></i></div>
-    </div>
-    <div class="col" id="colR">
-      <div class="ph r1" id="ph-him1"><img data-slot="photo-him1" alt=""></div>
-      <div class="ph r2" id="ph-him2"><img data-slot="photo-him2" alt=""></div>
-    </div>
+  </div>
+  <div class="abox" aria-hidden="true">
+    <video id="vid2" src="intro2.mp4" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+    <div class="wait" id="wait2"><i></i></div>
   </div>
   <div class="cue" id="cue2" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div>
 </div>
@@ -316,7 +320,7 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
       <div class="sendrow"><button class="btn send" id="sendBtn" type="button" disabled>ابعت لكيرو وميرنا 💌</button><div class="status" id="status" aria-live="polite"></div></div>
       <div class="rsvp">
         <button class="btn grn" id="yes1" type="button">أكيد هاجي🥰</button>
-        <button class="btn grn" id="yes2" type="button">أكيد هاجي برضو😂</button>
+        <button class="btn grn" id="yes2" type="button">هشارككم فرحتكم بصلاتي</button>
       </div>
     </div>
   </div></div>
@@ -433,9 +437,7 @@ vid.addEventListener("ended",function(){ ended=true; pb.style.width="100%"; wait
 var scene2=document.getElementById("scene2"), vid2=document.getElementById("vid2"), wait2=document.getElementById("wait2"), cue2=document.getElementById("cue2");
 /* مواقيت ظهور الصور (بالثواني من بداية الفيديو التاني). غيّر الأرقام هنا بس. */
 var TIMELINE=[
- {t:0.0, on:"kids"},      // أول ٤ ثواني: صور الطفولة كبيرة مالية الإطار
- {t:3.6, on:"couple"},    // صورتهم الكبار بتثبت في النص من ثانية ٣٫٦ لحد آخر الفيديو
- {t:4.0, off:"kids"}
+ {t:0.3, on:"kp1"},{t:1.0, on:"couple"},{t:1.1, on:"kp2"},{t:1.9, on:"kp3"},{t:2.7, on:"kp4"}   // صورتهم الكبار من ثانية ١، وصور الطفولة الأربعة في أول ٣ ثواني، وكلهم يفضلوا للآخر
 ];
 /* الصور: حط ملف jpg بنفس الاسم (photo-her1.jpg ...) وهيحل محل الصورة المؤقتة تلقائياً */
 [].forEach.call(document.querySelectorAll("img[data-slot]"),function(im){
@@ -458,7 +460,7 @@ function intro1Exit(){
   scene2.classList.add("on"); intro.classList.remove("s2"); void intro.offsetWidth; intro.classList.add("up");
   setTimeout(function(){ intro.style.display="none"; startVideo2() },900);
 }
-function startVideo2(){ setTimeout(function(){try{preloadFin()}catch(e){}},6000); tlDone=0; [].forEach.call(document.querySelectorAll(".ph,.couple,.kids"),function(e){e.classList.remove("on")}); scene2Open=true; vid2.currentTime=0; lastT2=0; var p=vid2.play(); if(p&&p.catch)p.catch(function(){ var b=document.createElement("button");b.className="playbtn on";b.textContent="اضغط للتشغيل ▶";b.onclick=function(){b.remove();vid2.play()};document.querySelector(".vbox").appendChild(b)}) }
+function startVideo2(){ setTimeout(function(){try{preloadFin()}catch(e){}},6000); tlDone=0; [].forEach.call(document.querySelectorAll(".couple,.kp"),function(e){e.classList.remove("on")}); scene2Open=true; vid2.currentTime=0; lastT2=0; var p=vid2.play(); if(p&&p.catch)p.catch(function(){ var b=document.createElement("button");b.className="playbtn on";b.textContent="اضغط للتشغيل ▶";b.onclick=function(){b.remove();vid2.play()};document.getElementById("scene2").appendChild(b)}) }
 function tl(){
   var t=vid2.currentTime;
   while(tlDone<TIMELINE.length && TIMELINE[tlDone].t<=t){ var e=TIMELINE[tlDone++]; var el=document.getElementById(e.on||e.off); if(el)el.classList[e.on?"add":"remove"]("on") }
