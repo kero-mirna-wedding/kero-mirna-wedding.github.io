@@ -202,7 +202,7 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 .fin.on::before{opacity:1}
 .pc.vd video::-webkit-media-controls,.pc.vd video::-webkit-media-controls-enclosure{display:none!important}
 /* سحب الصور */
-#strip .pc,#pile .pc{translate:var(--dx,0px) var(--dy,0px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+#strip .pc,#pile .pc{translate:var(--dx,0px) var(--dy,0px);scale:var(--s,1);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab}
 #pile .pc:not(.in){pointer-events:none}
 .pc img,.pc video{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .pc.drag{cursor:grabbing;box-shadow:0 22px 40px rgba(0,0,0,.6),0 0 0 1px rgba(167,127,51,.8)}
@@ -225,6 +225,12 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 @media(prefers-reduced-motion:reduce){.st{animation:none;opacity:.4}}
 .stage.on{background:radial-gradient(ellipse at 50% 0%,rgba(238,188,89,.16) 0%,transparent 45%),radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-glitter) 62%,var(--navy-deep) 100%)}
 #yes2.grn{background:linear-gradient(180deg,#d12a35,#a3121f)}
+
+.stage>.cue{position:absolute;z-index:6}
+.hrt{display:inline-block;vertical-align:-3px;margin-inline-start:.3em}
+.card .lnks{display:flex;gap:.6rem;justify-content:center;margin:-.3rem 0 .7rem}
+.card .lnks a{font:inherit;font-size:.95rem;line-height:1.4;color:#7a5518;text-decoration:none;padding:.22rem .8rem;border:1px solid var(--old-gold-deep);border-radius:999px;background:linear-gradient(180deg,rgba(246,236,208,.9),rgba(238,188,89,.28));box-shadow:0 1px 0 rgba(255,255,255,.6) inset;touch-action:manipulation}
+.card .lnks a:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -299,8 +305,9 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 <button class="snd" id="snd" type="button" aria-label="الصوت">🔊</button>
 <div class="fin" id="fin">
-  <div class="stage" id="stScroll"><div class="strip" id="strip"></div></div>
+  <div class="stage" id="stScroll"><div class="strip" id="strip"></div><div class="cue" id="cue3" role="button" aria-label="مرّر لأسفل"><span>مرّر</span><i></i></div></div>
   <div class="stage" id="stCard"><div class="card"><div class="in" id="cardIn">
+    <div class="lnks"><a href="https://maps.app.goo.gl/x7ev6Y1R4uwqSBRC6?g_st=aw" target="_blank" rel="noopener noreferrer">موقع الكنيسة</a><a href="https://www.facebook.com/share/p/1CHvAWmQLb/" target="_blank" rel="noopener noreferrer">صفحة القاعة</a></div>
     <div class="orn">✦ ✦ ✦</div>
     <div class="nm lat">Kerolous Shehata Zaki</div>
     <div class="amp">&amp;</div>
@@ -327,7 +334,7 @@ body{background:radial-gradient(ellipse at 50% 38%,var(--navy) 0%,var(--blue-gli
       </div>
     </div>
   </div></div>
-  <div class="stage bye" id="stBye"><div class="mono">Kero &amp; Mero</div><div>الخميس ٤ فبراير ٢٠٢٧<br>مستنيينكم 🤍</div></div>
+  <div class="stage bye" id="stBye"><div class="mono">Kero &amp; Mero</div><div>الخميس ٤ فبراير ٢٠٢٧<br>مستنيينكم <svg class="hrt" viewBox="0 0 24 22" width="22" height="20" aria-hidden="true"><path d="M12 21S3.5 15.6 1.7 10.4C.5 6.6 2.7 3 6.2 3c2.2 0 4 1.2 5.8 3.4C13.8 4.2 15.6 3 17.8 3c3.5 0 5.7 3.6 4.5 7.4C20.5 15.6 12 21 12 21z" fill="#d6212f"/></svg></div></div>
 </div>
 <script>
 (function(){
@@ -429,6 +436,12 @@ vid.addEventListener("playing",function(){wait.classList.remove("on");playbtn.cl
 vid.addEventListener("waiting",function(){if(!ended)wait.classList.add("on")});
 vid.addEventListener("stalled",function(){if(!ended&&!vid.paused)wait.classList.add("on")});
 vid.addEventListener("canplay",function(){wait.classList.remove("on")});
+/* لو الشبكة وقفت أو الفيديو فشل: نعيد التحميل ونكمّل من نفس النقطة (من غير تقديم) */
+var wdT=0, wdN=0;
+function wdRetry(){ if(ended||wdN>=6)return; wdN++; var t=lastT; vid.load(); var f=function(){ vid.removeEventListener("loadedmetadata",f); try{vid.currentTime=t}catch(e){} var p=vid.play(); if(p&&p.catch)p.catch(function(){playbtn.classList.add("on")}) }; vid.addEventListener("loadedmetadata",f) }
+vid.addEventListener("error",function(){ setTimeout(wdRetry,1500) });
+vid.addEventListener("waiting",function(){ clearTimeout(wdT); wdT=setTimeout(function(){ if(!ended&&vid.readyState<3)wdRetry() },9000) });
+vid.addEventListener("playing",function(){ clearTimeout(wdT) });
 vid.addEventListener("timeupdate",function(){ if(vid.duration)pb.style.width=(vid.currentTime/vid.duration*100)+"%"; if(!ended)lastT=Math.max(lastT,vid.currentTime)});
 vid.addEventListener("seeking",function(){ if(!ended&&vid.currentTime>lastT+0.4)vid.currentTime=lastT }); // ممنوع التقديم
 vid.addEventListener("pause",function(){ if(!ended&&intro.classList.contains("s2")&&document.visibilityState==="visible"&&vid.currentTime<vid.duration-0.05) setTimeout(function(){ if(!ended&&vid.paused)startFrom()},150)});
@@ -483,8 +496,8 @@ vid2.addEventListener("ended",function(){ ended2=true; wait2.classList.remove("o
 var CFG={/* قوائم مرتبة: لإضافة صورة أو تغيير الترتيب عدّل السطر ده بس. p = صورة (photo-xxx.jpg)، v = فيديو صامت (xxx.mp4 + xxx-poster.jpg) */
   SET1:[["v","video-s1"],["p","photo-s1-1"],["p","photo-s1-2"],["p","photo-s1-3"],["p","photo-s1-4"],["p","photo-s1-5"]],
   SET2:[["p","photo-s2-1"],["p","photo-s2-2"],["p","photo-s2-3"],["p","photo-s2-4"],["p","photo-s2-5"],["p","photo-s2-6"],["p","photo-s2-7"]],
-  SPEED:72,WORD_MS:330,CHAR_MS:48,
-  PARA:"حابين ندعوكم بكل حب لفرحتنا يوم ٤ فبراير في كنيسة العدرا الساعة ٨ وقاعة قصر عابدين الساعة ٨ ونص. فرحتنا مش هتكمل بدونكم. مستنيينكم",
+  SPEED:48,WORD_MS:330,CHAR_MS:48,
+  PARA:"حابين ندعوكم بكل حب لفرحتنا يوم ٤ فبراير في الأقصر، في كنيسة العدرا الساعة ٨ وقاعة قصر عابدين الساعة ٨ ونص. فرحتنا مش هتكمل بدونكم. مستنيينكم",
   LINE:"مستنيين نسمع صوتك وتشاركنا فرحتنا هنا، سواء بtext أو voice، ومتقلقش اللي هتقوله مش هيشوفه غير كيرو وميرنا بس 😉",
   API:/github\.io$/.test(location.hostname)?"https://kero-mirna-wedding.pages.dev":""};
 var $=function(i){return document.getElementById(i)};
@@ -505,30 +518,61 @@ function mkVid(base){ var d=document.createElement("div"); d.className="pc vd";
   if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=v.play(); if(p&&p.catch)p.catch(function(){}) } else v.pause() }) },{threshold:.35}).observe(d) } else { v.play().catch(function(){}) }
   return d }
 
-/* سحب الصور بإصبع واحد: الصورة نفسها هي مكان المسك، والصفحة مفيهاش سكرول هنا */
-var dragging=false, zTop=10;
+/* تفاعل الصور: سحب بإصبع، تكبير/تصغير بإصبعين (١x-٣x)، ودوبل تاب للتكبير والرجوع.
+   الصورة نفسها هي مكان المسك، والصفحة مفيهاش سكرول هنا. */
+var dragging=false, zTop=10, lastTap={c:null,t:0};
 function enableDrag(stageId){
   var st=$(stageId);
-  st.addEventListener("dragstart",function(e){e.preventDefault()});
+  ["dragstart","gesturestart","gesturechange","gestureend"].forEach(function(n){ st.addEventListener(n,function(e){e.preventDefault()}) });
   st.addEventListener("contextmenu",function(e){ if(e.target.closest&&e.target.closest(".pc"))e.preventDefault() });
+  function put(c,S){
+    c.style.setProperty("--dx",S.dx+"px"); c.style.setProperty("--dy",S.dy+"px"); c.style.setProperty("--s",S.s);
+    var r=c.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight, m=Math.min(90,r.width*.45), fx=0, fy=0;
+    if(r.right<m)fx=m-r.right; else if(r.left>W-m)fx=W-m-r.left;
+    if(r.bottom<m)fy=m-r.bottom; else if(r.top>H-m)fy=H-m-r.top;
+    if(fx||fy){ S.dx+=fx; S.dy+=fy; c.style.setProperty("--dx",S.dx+"px"); c.style.setProperty("--dy",S.dy+"px") }
+  }
+  function pts(S){ var k=Object.keys(S.p), a=S.p[k[0]], b=S.p[k[1]]; var o={n:k.length,x:a.x,y:a.y,d:0}; if(b){ o.x=(a.x+b.x)/2; o.y=(a.y+b.y)/2; o.d=Math.hypot(a.x-b.x,a.y-b.y)||1 } return o }
+  function rebase(S){ var q=pts(S); S.b={x:q.x,y:q.y,d:q.d,dx:S.dx,dy:S.dy,s:S.s}; }
+  function init(c){
+    var S=c._st={p:{},dx:0,dy:0,s:1,moved:false,t0:0};
+    c.addEventListener("pointermove",function(ev){ var q=S.p[ev.pointerId]; if(!q)return; ev.preventDefault(); q.x=ev.clientX; q.y=ev.clientY;
+      var o=pts(S); if(!S.moved&&(o.n>1||Math.hypot(ev.clientX-q.sx,ev.clientY-q.sy)>8))S.moved=true;
+      S.dx=S.b.dx+(o.x-S.b.x); S.dy=S.b.dy+(o.y-S.b.y);
+      if(o.n===2&&S.b.d)S.s=Math.max(1,Math.min(3,S.b.s*o.d/S.b.d));
+      put(c,S) });
+    function up(ev){ if(!S.p[ev.pointerId])return; delete S.p[ev.pointerId];
+      var left=Object.keys(S.p).length;
+      if(left){ rebase(S); return }
+      dragging=false; c.classList.remove("drag");
+      if(!S.moved&&Date.now()-S.t0<300){ var now=Date.now();
+        if(lastTap.c===c&&now-lastTap.t<350){ lastTap={c:null,t:0}; S.s=S.s>1.05?1:2.2; put(c,S) } else lastTap={c:c,t:now} } }
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){ c.addEventListener(n,up) });
+    return S;
+  }
   st.addEventListener("pointerdown",function(e){
-    var c=e.target.closest?e.target.closest(".pc"):null; if(!c||dragging||(e.pointerType==="mouse"&&e.button!==0))return;
-    e.preventDefault(); dragging=true; c.classList.add("drag"); c.style.zIndex=++zTop;
+    var c=e.target.closest?e.target.closest(".pc"):null; if(!c||(e.pointerType==="mouse"&&e.button!==0))return;
+    e.preventDefault();
+    var S=c._st||init(c), n=Object.keys(S.p).length;
+    if(n>=2)return;
+    if(n===0){ if(dragging)return; dragging=true; c.classList.add("drag"); c.style.zIndex=++zTop; S.moved=false; S.t0=Date.now() }
     try{c.setPointerCapture(e.pointerId)}catch(x){}
-    var sx=e.clientX, sy=e.clientY, dx0=parseFloat(c.dataset.dx||0), dy0=parseFloat(c.dataset.dy||0), id=e.pointerId;
-    function put(dx,dy){
-      c.style.setProperty("--dx",dx+"px"); c.style.setProperty("--dy",dy+"px");
-      var r=c.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight, m=Math.min(90,r.width*.45), fx=0, fy=0;
-      if(r.right<m)fx=m-r.right; else if(r.left>W-m)fx=W-m-r.left;
-      if(r.bottom<m)fy=m-r.bottom; else if(r.top>H-m)fy=H-m-r.top;
-      if(fx||fy){ dx+=fx; dy+=fy; c.style.setProperty("--dx",dx+"px"); c.style.setProperty("--dy",dy+"px") }
-      c.dataset.dx=dx; c.dataset.dy=dy;
-    }
-    function mv(ev){ if(ev.pointerId!==id)return; ev.preventDefault(); put(dx0+ev.clientX-sx, dy0+ev.clientY-sy) }
-    function up(ev){ if(ev.pointerId!==id)return; c.classList.remove("drag"); dragging=false;
-      c.removeEventListener("pointermove",mv); c.removeEventListener("pointerup",up); c.removeEventListener("pointercancel",up); c.removeEventListener("lostpointercapture",up) }
-    c.addEventListener("pointermove",mv); c.addEventListener("pointerup",up); c.addEventListener("pointercancel",up); c.addEventListener("lostpointercapture",up);
+    S.p[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};
+    rebase(S);
   });
+}
+/* بعد آخر صورة في المجموعة الأولى: ما نكمّلش غير لما الضيف يمرّر بنفسه */
+function waitScroll(cue,fn){
+  var sy=null, sx=0, done=false, ign=false;
+  function fire(){ if(done)return; done=true; cleanup(); cue.classList.remove("on"); fn() }
+  function w(e){ if(e.deltaY>8)fire() }
+  function ts(e){ ign=!!(e.target.closest&&e.target.closest(".pc")); sy=e.touches[0].clientY; sx=e.touches[0].clientX }
+  function tm(e){ if(sy===null||e.touches.length!==1)return; var dy=sy-e.touches[0].clientY, dx=Math.abs(sx-e.touches[0].clientX); if(ign?(dy>150&&dx<70):dy>22)fire() }
+  function kd(e){ if(e.key==="ArrowDown"||e.key==="PageDown"||e.key===" ")fire() }
+  function cleanup(){ window.removeEventListener("wheel",w); window.removeEventListener("touchstart",ts); window.removeEventListener("touchmove",tm); window.removeEventListener("keydown",kd) }
+  window.addEventListener("wheel",w,{passive:true}); window.addEventListener("touchstart",ts,{passive:true});
+  window.addEventListener("touchmove",tm,{passive:true}); window.addEventListener("keydown",kd);
+  cue.onclick=fire; cue.classList.add("on");
 }
 /* 1) صور المجموعة الأولى بتعدّي ببطء */
 function runSet1(next){
@@ -538,7 +582,7 @@ function runSet1(next){
   var vh=window.innerHeight, h=strip.offsetHeight, last=strip.lastElementChild, y=vh*0.9, t0=null;
   var endY=vh/2-(last.offsetTop+last.offsetHeight/2);
   function step(ts){ if(t0===null)t0=ts; var dt=Math.min(.1,(ts-t0)/1000); t0=ts; if(!dragging)y-=CFG.SPEED*dt; strip.style.transform="translate3d(0,"+y+"px,0)";
-    if(y>endY){ requestAnimationFrame(step) } else setTimeout(next,2200) }
+    if(y>endY){ requestAnimationFrame(step) } else setTimeout(function(){ waitScroll($("cue3"),next) },1500) }
   requestAnimationFrame(step);
 }
 /* 2) كارت الدعوة ثم الفقرة بتتكتب كلمة كلمة */
